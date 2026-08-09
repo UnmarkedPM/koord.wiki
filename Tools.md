@@ -8,7 +8,10 @@ They live in [`tools/`](https://github.com/UnmarkedPM/koord/tree/main/tools) and
 
 ## The Claude skill
 
-[`tools/skills/koordinated-thinking-en/`](https://github.com/UnmarkedPM/koord/tree/main/tools/skills/koordinated-thinking-en)
+Available in both languages:
+[Italian](https://github.com/UnmarkedPM/koord/tree/main/tools/skills/koordinated-thinking) ·
+[English](https://github.com/UnmarkedPM/koord/tree/main/tools/skills/koordinated-thinking-en). They are
+the same instrument, each carrying its own language's reference files.
 
 The method stated as instructions for an agent rather than as a discursive document. Install it by
 placing the directory where the client looks for skills.
