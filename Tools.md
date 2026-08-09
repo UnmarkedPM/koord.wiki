@@ -31,9 +31,20 @@ The document it maintains has a fixed structure: purpose and nature of the docum
 general purpose, objectives, descriptive chapters, then annexes A–F — open points, decision log,
 glossary, references, change log, parent and sub-specifications.
 
-Two reference files ship with it and are readable on their own as a description of how the method is
-practised: `references/document-template.md`, the document model, and `references/actors.md`, the
-operational definition of the actors and the Critic's intervention formulas.
+Three reference files ship with it. Two are readable on their own as a description of how the method is
+practised: `references/document-template.md`, the document model with all its annexes, and
+`references/actors.md`, the operational definition of the actors and the Critic's intervention formulas.
+
+The third is [the method document itself](The-Method), carried as the skill's **rationale layer**: the
+skill prescribes, the document explains and justifies. The skill states the precedence — where the two
+appear to conflict `SKILL.md` prevails, and a divergence is flagged to the operator rather than resolved
+by amending either one. It also states *when* to read it, rather than loading it every session: when the
+operator asks what the method is or why it works, when a choice needs the reason behind a rule, when the
+fit of the method to an unusual problem has to be judged, or when an exact term or citable source is
+needed.
+
+That copy is kept byte-identical to the source in the repository by `check-version.sh`, and stays under
+CC BY 4.0 rather than Apache 2.0: content does not change licence by being copied next to code.
 
 **One environment-specific detail** when adapting it: drafting output is written to
 `/mnt/user-data/outputs/`, a claude.ai path. Elsewhere it needs changing.
