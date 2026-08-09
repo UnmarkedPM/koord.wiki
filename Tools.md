@@ -18,6 +18,12 @@ language you work in — see [Italian and English](Languages).
 The method stated as instructions for an agent rather than as a discursive document. Install it by
 placing the directory where the client looks for skills.
 
+**Tested and working with both Claude and ChatGPT.** The packaging is the Claude skill format — a
+`SKILL.md` carrying front matter, plus a `references/` directory — but the content is ordinary Markdown
+and is not tied to it: what makes the skill work is the instructions it states, not the container they
+travel in. With an assistant that has no skill mechanism, the same files serve as instructions and
+attachments.
+
 It governs the **drafting** phase, and what it changes is the shape of the exchange:
 
 - it opens a project by drawing out the general purpose, deriving verifiable objectives, proposing the
