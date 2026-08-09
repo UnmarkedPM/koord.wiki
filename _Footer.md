@@ -1,0 +1,1 @@
+«Koòrdinated Thinking» — «If reasoning isn't held on to, where does it go?», Team HITL & AI, UnmarkedPM & iride.ch SA, 2026. Licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Wiki text derives from the [repository](https://github.com/UnmarkedPM/koord), which is the source of truth.
