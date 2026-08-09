@@ -15,6 +15,9 @@ aims to make the method ordinary rather than demanding. This wiki documents both
 | **[Tools](Tools)** | What exists today to work under the method — a Claude skill, repository scripts |
 | **[Koòrd, the software](Koord-software)** | The application: a web interface for working with several language models under the method |
 
+Everything here exists in **[two languages](Languages)**: Italian, where the method was created and
+tested most extensively, and English, in which Koòrd is published.
+
 ## The method in four principles
 
 1. **The specification is the source of truth.** It is the primary artefact; the product is derived
@@ -40,7 +43,7 @@ contributions are not open at this stage, and there is no CLA.
 
 ## Where things are
 
-- **Read the document**: <https://unmarkedpm.github.io/koord/> — Italian and English, light and dark
+- **Read the document**: <https://unmarkedpm.github.io/koord/> — [Italian and English](Languages), light and dark
 - **Repository**: <https://github.com/UnmarkedPM/koord>
 - **Licences**: the method is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); the tools and
   the application are Apache 2.0. The authoritative map is

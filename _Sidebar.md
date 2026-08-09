@@ -22,6 +22,8 @@
 
 **[Koòrd, the software](Koord-software)**
 
+**[Italian and English](Languages)**
+
 ---
 
 - [Repository](https://github.com/UnmarkedPM/koord)

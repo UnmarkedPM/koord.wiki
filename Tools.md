@@ -9,9 +9,11 @@ They live in [`tools/`](https://github.com/UnmarkedPM/koord/tree/main/tools) and
 ## The Claude skill
 
 Available in both languages:
-[Italian](https://github.com/UnmarkedPM/koord/tree/main/tools/skills/koordinated-thinking) ·
-[English](https://github.com/UnmarkedPM/koord/tree/main/tools/skills/koordinated-thinking-en). They are
-the same instrument, each carrying its own language's reference files.
+[`koordinated-thinking-it`](https://github.com/UnmarkedPM/koord/tree/main/tools/skills/koordinated-thinking-it) ·
+[`koordinated-thinking-en`](https://github.com/UnmarkedPM/koord/tree/main/tools/skills/koordinated-thinking-en).
+They are the same instrument, each carrying its own language's reference files: the Italian one has the
+longer record of real use behind it, the English one is the published form. Install the one whose
+language you work in — see [Italian and English](Languages).
 
 The method stated as instructions for an agent rather than as a discursive document. Install it by
 placing the directory where the client looks for skills.

@@ -36,6 +36,10 @@ right and the wiki is stale.
 | Markdown source | [`method/en/koordinated-thinking.md`](https://github.com/UnmarkedPM/koord/blob/main/method/en/koordinated-thinking.md) |
 | Italian, the language it was written in | [entry point](https://unmarkedpm.github.io/koord/) |
 
+The English text is a translation of an Italian original: the method was created, refined and tested in
+Italian, and is published in English. A difference in substance between the two is a translation defect
+to report, not a variant to interpret — see [Italian and English](Languages).
+
 The styled renderings are single self-contained files: they carry their typefaces inside, make no
 network request, and can be saved or printed without losing their design.
 

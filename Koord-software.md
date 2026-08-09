@@ -8,6 +8,9 @@ human operator's guidance.
 **Not yet built.** [`app/`](https://github.com/UnmarkedPM/koord/tree/main/app) is the place it will
 occupy. Nothing there is stubbed to look further along than it is.
 
+The application will have to speak both languages the project speaks: Italian, in which the method was
+created and tested, and English, in which it is published. See [Italian and English](Languages).
+
 ## Why a tool at all
 
 Each of the four principles holds today only by the operator's discipline, because the interfaces were
