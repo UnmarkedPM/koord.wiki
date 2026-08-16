@@ -46,8 +46,8 @@ contributions are not open at this stage, and there is no CLA.
 - **Read the document**: <https://unmarkedpm.github.io/koord/> — [Italian and English](Languages), light and dark
 - **Repository**: <https://github.com/UnmarkedPM/koord>
 - **Support the work**: [![Buy me a coffee](https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=%E2%98%95&slug=unmarkedpm&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff)](https://buymeacoffee.com/unmarkedpm)
-- **Licences**: the method is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); the tools and
-  the application are Apache 2.0. The authoritative map is
+- **Licences**: the method **and every skill** are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/);
+  the scripts and the application are Apache 2.0. The authoritative map is
   [`LICENSING.md`](https://github.com/UnmarkedPM/koord/blob/main/LICENSING.md)
 
 Koòrd is owned by UnmarkedPM and developed by iride.ch SA, Team HITL & AI, with AI-assisted development

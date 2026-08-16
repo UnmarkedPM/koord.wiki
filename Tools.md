@@ -4,8 +4,9 @@ Small instruments that apply Koòrdinated Thinking with what exists today, befor
 [the application](Koord-software) does it natively. They are useful on their own and are not prototypes
 of it.
 
-They live in [`tools/`](https://github.com/UnmarkedPM/koord/tree/main/tools) and are licensed Apache 2.0,
-except where a file carries its own notice — see
+They live in [`tools/`](https://github.com/UnmarkedPM/koord/tree/main/tools). **Every skill is
+CC BY 4.0**, whatever platform it packages for, and states it in its own notice; the repository scripts
+are Apache 2.0. The authoritative map is
 [`LICENSING.md`](https://github.com/UnmarkedPM/koord/blob/main/LICENSING.md).
 
 Skills are grouped by the platform they install into, under
@@ -61,8 +62,8 @@ operator asks what the method is or why it works, when a choice needs the reason
 fit of the method to an unusual problem has to be judged, or when an exact term or citable source is
 needed.
 
-That copy is kept byte-identical to the source in the repository by `check-version.sh`, and stays under
-CC BY 4.0 rather than Apache 2.0: content does not change licence by being copied next to code.
+That copy is kept byte-identical to the source in the repository by `check-version.sh`. Like every other
+file of the skill it is CC BY 4.0, and says so at the foot of the file.
 
 **One environment-specific detail** when adapting it: drafting output is written to
 `/mnt/user-data/outputs/`, a claude.ai path. Elsewhere it needs changing.
@@ -111,10 +112,11 @@ Beyond installation, the platform imposes two limits worth knowing before starti
 - **no executable verification.** The delivery checks rest on the model's judgement. Making them binding
   would take a Tool, not a skill.
 
-The text is the corresponding Claude skill's, changed only where the environment forced it: delivery no longer
-writes to a file system, the pointers to `references/*.md` now address the companion skills by ID, and
-each file carries a licence note in its own right — which is also why these four are **CC BY 4.0**
-rather than Apache 2.0. A file that travels alone has to say what it is.
+The text is the corresponding Claude skill's, changed only where the environment forced it: delivery no
+longer writes to a file system, and the pointers to `references/*.md` now address the companion skills
+by ID. The **CC BY 4.0** notice at the foot of each file matters more here than elsewhere — a file that
+travels alone has to say what it is — but the licence is the same one every skill in the repository
+carries.
 
 Installation in full, including the Model's system prompt that carries the method's dispositions into
 every exchange:
