@@ -21,7 +21,7 @@ the one most readers will meet first.
 | [The method document](The-Method), Markdown source | ✓ | ✓ |
 | Styled renderings, light and dark | ✓ | ✓ |
 | [Claude skill](Tools) | `koordinated-thinking-it` | `koordinated-thinking-en` |
-| [Open WebUI skills](Tools) | ✓ | — (not written yet) |
+| [Open WebUI skills](Tools) | ✓ | ✓ |
 | This wiki | — | ✓ |
 | Repository documentation, commit history | — | ✓ (history in Italian) |
 
@@ -44,6 +44,5 @@ quote a version of the method that is no longer published.
 The one whose language you work in. Installing both is harmless: each is described in the language it
 applies to, and is selected by the language of the request.
 
-The [Open WebUI package](Tools) exists in Italian only for now. That is a gap, not a decision about the
-platform: until an English set is written, working under the method on Open WebUI means working in
-Italian.
+On [Open WebUI](Tools) the same holds, with one difference of its own: the English Skill IDs carry an
+`-en` suffix, so both sets can be installed in the same instance without colliding.

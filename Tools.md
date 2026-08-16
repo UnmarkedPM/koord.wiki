@@ -70,8 +70,9 @@ CC BY 4.0 rather than Apache 2.0: content does not change licence by being copie
 ## The Open WebUI skills
 
 [`tools/skills/OpenWebUI/`](https://github.com/UnmarkedPM/koord/tree/main/tools/skills/OpenWebUI) —
-**Italian only so far**. The same instrument for a platform whose skill is a single Markdown file: no
-directory, no `references/`.
+the same instrument for a platform
+whose skill is a single Markdown file: no directory, no `references/`. Available in both languages,
+under `it/` and `en/`.
 
 That one constraint shapes the whole package. The four documents cannot live inside one skill without
 producing an ~86 KB block injected in full at every mention, so they become **four skills attached to a
@@ -80,12 +81,15 @@ manifests — name and description — sit in the system prompt; the model pulls
 with `view_skill` when it actually needs it. It is the same progressive disclosure the Claude skill gets
 from its `references/` directory, rebuilt out of the platform's own mechanism.
 
-| File | Skill ID | Role |
+| Role | Italian Skill ID | English Skill ID |
 |---|---|---|
-| `koordinated-thinking.md` | `koordinated-thinking` | the procedure — the one you invoke |
-| `koordinated-thinking-template.md` | `koordinated-thinking-template` | document model, annexes A–F |
-| `koordinated-thinking-attori.md` | `koordinated-thinking-attori` | actors' mandates, the Critic's checklist |
-| `koordinated-thinking-metodo.md` | `koordinated-thinking-metodo` | [the method document](The-Method) as rationale layer |
+| the procedure — the one you invoke | `koordinated-thinking` | `koordinated-thinking-en` |
+| document model, annexes A–F | `koordinated-thinking-template` | `koordinated-thinking-template-en` |
+| actors' mandates, the Critic's checklist | `koordinated-thinking-attori` | `koordinated-thinking-actors-en` |
+| [the method document](The-Method) as rationale layer | `koordinated-thinking-metodo` | `koordinated-thinking-method-en` |
+
+The `-en` suffix is what lets both sets live in the same instance. The file is the ID with `.md`
+appended.
 
 Import them one at a time through **Workspace → Skills → Import**, then tick all four under
 **Workspace → Models →** your model **→ Skills**. Do not change the IDs: the main skill calls its
@@ -107,7 +111,7 @@ Beyond installation, the platform imposes two limits worth knowing before starti
 - **no executable verification.** The delivery checks rest on the model's judgement. Making them binding
   would take a Tool, not a skill.
 
-The text is the Italian Claude skill's, changed only where the environment forced it: delivery no longer
+The text is the corresponding Claude skill's, changed only where the environment forced it: delivery no longer
 writes to a file system, the pointers to `references/*.md` now address the companion skills by ID, and
 each file carries a licence note in its own right — which is also why these four are **CC BY 4.0**
 rather than Apache 2.0. A file that travels alone has to say what it is.
