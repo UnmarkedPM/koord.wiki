@@ -22,6 +22,7 @@ the one most readers will meet first.
 | Styled renderings, light and dark | ✓ | ✓ |
 | [Claude skill](Tools) | `koordinated-thinking-it` | `koordinated-thinking-en` |
 | [Open WebUI skills](Tools) | ✓ | ✓ |
+| [FlatSkill](Tools), one self-contained file | `koordinated-thinking-flatskill-it.md` | `koordinated-thinking-flatskill-en.md` |
 | This wiki | — | ✓ |
 | Repository documentation, commit history | — | ✓ (history in Italian) |
 
@@ -46,3 +47,8 @@ applies to, and is selected by the language of the request.
 
 On [Open WebUI](Tools) the same holds, with one difference of its own: the English Skill IDs carry an
 `-en` suffix, so both sets can be installed in the same instance without colliding.
+
+The [FlatSkills](Tools) follow the same rule, and the language is in the filename because there is no
+front matter to carry it: paste or attach the file whose language you work in. Unlike the other two
+packagings this one carries the rationale condensed into a section rather than shipping the method
+document, so the language of the file is the only language present.
