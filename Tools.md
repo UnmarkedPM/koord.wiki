@@ -11,8 +11,8 @@ are Apache 2.0. The authoritative map is
 
 Skills are grouped by the platform they install into, under
 [`tools/skills/`](https://github.com/UnmarkedPM/koord/tree/main/tools/skills): `OpenAI/` for the Claude
-skill format, `OpenWebUI/` for Open WebUI. The grouping is not cosmetic — the packaging differs and the
-two are not interchangeable, as the section on Open WebUI below explains.
+skill format, `OpenWebUI/` for Open WebUI, `FlatSkill/` for everything else. The grouping is not
+cosmetic — the packaging differs and the three are not interchangeable, as the sections below explain.
 
 ## The Claude skill
 
@@ -121,6 +121,38 @@ carries.
 Installation in full, including the Model's system prompt that carries the method's dispositions into
 every exchange:
 [`skills/OpenWebUI/README.md`](https://github.com/UnmarkedPM/koord/blob/main/tools/skills/OpenWebUI/README.md).
+
+## The FlatSkills
+
+[`tools/skills/FlatSkill/`](https://github.com/UnmarkedPM/koord/tree/main/tools/skills/FlatSkill) — the
+method as **one self-contained file**, one per language, about 24 KB each. Where the other two
+packagings assume a platform — a client that reads a skill directory, a skill store with native function
+calling — this one assumes nothing at all: it is Markdown with no front matter, no companion files and
+no reference to a file system.
+
+That makes it the form for everywhere else. A system prompt; the instructions field of a project, a
+custom GPT, a Gem, an assistant; a file attached to a conversation; the first message of a chat, where
+the platform offers nothing better. It reads as an ordinary document too, for someone who wants to
+practise the method without a model. It is also the sensible starting point for adapting the method to a
+platform not covered here — one file to read, with nothing resolved elsewhere.
+
+It carries the procedure, the actors with the Critic's full checklist, the discipline, additivity and
+the prohibited moves, the document model with annexes A–F, the working principles, and the rationale
+**condensed into a section** — the four pillars, the declared limits, what the method does not claim.
+
+Two things are given up for that, and both are worth knowing before choosing this packaging over
+another. **Everything is in context at every turn**: there is no lazy loading, so the whole file sits in
+the prompt for the entire conversation, where the Claude skill pulls a reference file only when it needs
+one. And **the method document is not shipped with it** — 48 KB of rationale become about a page. Where
+the two appear to diverge the file states the precedence: the procedure prevails, and the divergence is
+reported to the operator rather than resolved silently.
+
+`check-version.sh` therefore has nothing to check here, which is a consequence rather than a gap: a
+FlatSkill embeds no verbatim copy of the method document, so there is no copy that could drift from its
+source.
+
+Both languages, and installation amounts to pasting or attaching the file:
+[`skills/FlatSkill/README.md`](https://github.com/UnmarkedPM/koord/blob/main/tools/skills/FlatSkill/README.md).
 
 ## Repository scripts
 
