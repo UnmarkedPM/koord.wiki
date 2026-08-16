@@ -12,7 +12,7 @@ aims to make the method ordinary rather than demanding. This wiki documents both
 | | |
 |---|---|
 | **[The Method](The-Method)** | The full document, one page per chapter: what the method is, what it borrows, where it costs, and what it does not claim |
-| **[Tools](Tools)** | What exists today to work under the method — a skill for Claude and ChatGPT, repository scripts |
+| **[Tools](Tools)** | What exists today to work under the method — a skill for Claude and ChatGPT, a four-skill package for Open WebUI, repository scripts |
 | **[Koòrd, the software](Koord-software)** | The application: a web interface for working with several language models under the method |
 
 Everything here exists in **[two languages](Languages)**: Italian, where the method was created and

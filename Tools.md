@@ -4,13 +4,20 @@ Small instruments that apply Koòrdinated Thinking with what exists today, befor
 [the application](Koord-software) does it natively. They are useful on their own and are not prototypes
 of it.
 
-They live in [`tools/`](https://github.com/UnmarkedPM/koord/tree/main/tools) and are licensed Apache 2.0.
+They live in [`tools/`](https://github.com/UnmarkedPM/koord/tree/main/tools) and are licensed Apache 2.0,
+except where a file carries its own notice — see
+[`LICENSING.md`](https://github.com/UnmarkedPM/koord/blob/main/LICENSING.md).
+
+Skills are grouped by the platform they install into, under
+[`tools/skills/`](https://github.com/UnmarkedPM/koord/tree/main/tools/skills): `OpenAI/` for the Claude
+skill format, `OpenWebUI/` for Open WebUI. The grouping is not cosmetic — the packaging differs and the
+two are not interchangeable, as the section on Open WebUI below explains.
 
 ## The Claude skill
 
 Available in both languages:
-[`koordinated-thinking-it`](https://github.com/UnmarkedPM/koord/tree/main/tools/skills/koordinated-thinking-it) ·
-[`koordinated-thinking-en`](https://github.com/UnmarkedPM/koord/tree/main/tools/skills/koordinated-thinking-en).
+[`koordinated-thinking-it`](https://github.com/UnmarkedPM/koord/tree/main/tools/skills/OpenAI/koordinated-thinking-it) ·
+[`koordinated-thinking-en`](https://github.com/UnmarkedPM/koord/tree/main/tools/skills/OpenAI/koordinated-thinking-en).
 They are the same instrument, each carrying its own language's reference files: the Italian one has the
 longer record of real use behind it, the English one is the published form. Install the one whose
 language you work in — see [Italian and English](Languages).
@@ -60,6 +67,55 @@ CC BY 4.0 rather than Apache 2.0: content does not change licence by being copie
 **One environment-specific detail** when adapting it: drafting output is written to
 `/mnt/user-data/outputs/`, a claude.ai path. Elsewhere it needs changing.
 
+## The Open WebUI skills
+
+[`tools/skills/OpenWebUI/`](https://github.com/UnmarkedPM/koord/tree/main/tools/skills/OpenWebUI) —
+**Italian only so far**. The same instrument for a platform whose skill is a single Markdown file: no
+directory, no `references/`.
+
+That one constraint shapes the whole package. The four documents cannot live inside one skill without
+producing an ~86 KB block injected in full at every mention, so they become **four skills attached to a
+single Model**: the procedure, the document template, the actors, and the method document. Only their
+manifests — name and description — sit in the system prompt; the model pulls a companion's full text
+with `view_skill` when it actually needs it. It is the same progressive disclosure the Claude skill gets
+from its `references/` directory, rebuilt out of the platform's own mechanism.
+
+| File | Skill ID | Role |
+|---|---|---|
+| `koordinated-thinking.md` | `koordinated-thinking` | the procedure — the one you invoke |
+| `koordinated-thinking-template.md` | `koordinated-thinking-template` | document model, annexes A–F |
+| `koordinated-thinking-attori.md` | `koordinated-thinking-attori` | actors' mandates, the Critic's checklist |
+| `koordinated-thinking-metodo.md` | `koordinated-thinking-metodo` | [the method document](The-Method) as rationale layer |
+
+Import them one at a time through **Workspace → Skills → Import**, then tick all four under
+**Workspace → Models →** your model **→ Skills**. Do not change the IDs: the main skill calls its
+companions by ID, and the ID is read-only once created.
+
+Two requirements decide whether the package works at all, and both fail quietly rather than loudly.
+**Native function calling must be on** for the model — lazy loading depends on `view_skill`, and without
+it the three companions are simply unreachable while the main skill still appears to work. **Every user
+of the model needs read access to each skill** — attaching does not bypass access control, and skills
+that are not accessible are dropped with no error.
+
+Beyond installation, the platform imposes two limits worth knowing before starting a project on it:
+
+- **the specification lives in the conversation.** Skills here are plain text with no file system, so
+  the document is produced as a Markdown block in chat. On a long project the conversation will be
+  truncated — keep the current version in **Notes**, one note per project, replaced whole at every
+  version, and paste it back when resuming. The skill asks for it rather than reconstructing it, because
+  a specification rebuilt from memory is not a source of truth;
+- **no executable verification.** The delivery checks rest on the model's judgement. Making them binding
+  would take a Tool, not a skill.
+
+The text is the Italian Claude skill's, changed only where the environment forced it: delivery no longer
+writes to a file system, the pointers to `references/*.md` now address the companion skills by ID, and
+each file carries a licence note in its own right — which is also why these four are **CC BY 4.0**
+rather than Apache 2.0. A file that travels alone has to say what it is.
+
+Installation in full, including the Model's system prompt that carries the method's dispositions into
+every exchange:
+[`skills/OpenWebUI/README.md`](https://github.com/UnmarkedPM/koord/blob/main/tools/skills/OpenWebUI/README.md).
+
 ## Repository scripts
 
 [`tools/scripts/`](https://github.com/UnmarkedPM/koord/tree/main/tools/scripts) — POSIX shell, no
@@ -67,10 +123,10 @@ dependency to install.
 
 | Script | What it enforces |
 |---|---|
-| `check-version.sh` | The Markdown source and every HTML rendering must declare the same version. It compares the declared version, not the texts — only a person can do that |
+| `check-version.sh` | The Markdown source and every HTML rendering must declare the same version, and every copy of the document shipped inside a skill must still be the document. Between source and renderings it compares the declared version, not the texts — only a person can do that. Between source and skill copies it compares the content: byte for byte for the Claude skills, and after removing front matter and licence note for the Open WebUI one, which wraps the text instead of putting it in a directory |
 | `check-selfcontained.sh` | No published page may load anything from the network, and each must carry its Content-Security-Policy. Hyperlinks in the text are not resource loads and are deliberately untouched |
 
-Both run in CI on every change under `method/`.
+Both run in CI on every change under `method/`, `tools/skills/` or `tools/scripts/`.
 
 The second one is worth a note beyond its function. The renderings carry their typefaces embedded and
 make no external request, so no reader's address is disclosed to a third party for the sake of a font.
